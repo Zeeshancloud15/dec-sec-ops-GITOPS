@@ -1,9 +1,11 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: petclinic
+  namespace: default
 spec:
-  replicas: 5
+  replicas: 2
   selector:
     matchLabels:
       app: petclinic
@@ -13,8 +15,16 @@ spec:
         app: petclinic
     spec:
       containers:
-      - name: petclinic
-        image: 703800905711.dkr.ecr.us-east-1.amazonaws.com/petclinic:20
-        imagePullPolicy: Always
-        ports:
-        - containerPort: 8080
+        - name: petclinic
+          image: zeeshancloud15/pet-clinic:31
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
