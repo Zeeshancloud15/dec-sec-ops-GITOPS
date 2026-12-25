@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: petclinic
-          image: zeeshancloud15/pet-clinic:34
+          image: zeeshancloud15/pet-clinic:35
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
